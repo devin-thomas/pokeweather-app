@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #0e131b;
+  --card: #ffffff;
+  --card-foreground: #0e131b;
+  --popover: #ffffff;
+  --popover-foreground: #0e131b;
+  --primary: #0369a1;
+  --primary-foreground: #f8fafc;
+  --secondary: #eef1f5;
+  --secondary-foreground: #1e293b;
+  --muted: #edf0f5;
+  --muted-foreground: #586375;
+  --accent: #e8edf4;
+  --accent-foreground: #0e131b;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #dfe4ec;
+  --input: #d6dde8;
+  --ring: #0284c7;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #090b10;
+  --foreground: #f1f4f9;
+  --card: #10131b;
+  --card-foreground: #f1f4f9;
+  --popover: #141822;
+  --popover-foreground: #f1f4f9;
+  --primary: #38bdf8;
+  --primary-foreground: #081018;
+  --secondary: #171c27;
+  --secondary-foreground: #dbe2ee;
+  --muted: #161a24;
+  --muted-foreground: #8f99ad;
+  --accent: #1c2230;
+  --accent-foreground: #f1f4f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #222938;
+  --input: #272f40;
+  --ring: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Subtle horizontal scrollbar hiding where appropriate */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
